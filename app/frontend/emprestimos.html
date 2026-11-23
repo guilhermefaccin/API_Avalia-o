@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Empréstimos | Sistema de Empréstimos</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<script src="js/script.js"></script>
+<body>
+
+<div class="app-shell">
+
+    <aside class="sidebar">
+        <a class="brand" href="dashboard.html">
+            <span class="brand-mark small-mark">SE</span>
+            <span>Sistema de<br>Empréstimos</span>
+        </a>
+
+        <nav class="nav">
+            <a class="nav-link" href="dashboard.html">⌂ <span>Painel</span></a>
+            <a class="nav-link" href="equipamentos.html">▤ <span>Equipamentos</span></a>
+            <a class="nav-link" href="estoque.html">▣ <span>Estoque</span></a>
+            <a class="nav-link active" href="emprestimos.html">⇄ <span>Empréstimos</span></a>
+            <a class="nav-link" href="usuarios.html">♙ <span>Usuários</span></a>
+        </nav>
+
+        <a href="index.html" class="button quiet logout">Sair da conta ↗</a>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">GERENCIAMENTO</p>
+                <h1>Empréstimos</h1>
+                <p class="muted">Consulte os empréstimos registrados no sistema.</p>
+            </div>
+        </header>
+
+        <section class="panel">
+
+            <div class="toolbar">
+                <div>
+                    <h2>Registros de empréstimos</h2>
+                    <p class="muted">Acompanhe as movimentações de equipamentos.</p>
+                </div>
+
+                <button id="loans-reload" class="button secondary">
+                    Atualizar
+                </button>
+            </div>
+
+            <p id="loans-message" class="message" role="status"></p>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Usuário</th>
+                            <th>Equipamento</th>
+                            <th>Data do empréstimo</th>
+                            <th>Data da devolução</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="loans-table">
+                        <tr>
+                            <td colspan="6" class="empty-state">
+                                Carregando empréstimos...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+    </main>
+</div>
+
+</body>
+</html>

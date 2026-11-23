@@ -4,7 +4,6 @@ from sqlmodel import Session, select
 from sqlalchemy.exc import OperationalError, IntegrityError
 from pwdlib import PasswordHash
 
-
 password_hash = PasswordHash.recommended()
 
 
@@ -34,7 +33,6 @@ def inserir_usuario(usuario: Usuario, db: Session):
 
 def listar_usuarios(db: Session):
     usuarios = db.exec(select(Usuario)).all()
-
     return [usuario_publico(usuario) for usuario in usuarios]
 
 
@@ -50,7 +48,7 @@ def buscar_usuario(id_usuario: int, db: Session):
 def atualizar_usuario(
     id_usuario: int,
     dados: Usuario,
-    db: Session
+    db: Session,
 ):
     usuario = db.get(Usuario, id_usuario)
 
@@ -59,12 +57,14 @@ def atualizar_usuario(
 
     alteracoes = dados.model_dump(
         exclude_unset=True,
-        exclude={"id_usuario"}
+        exclude={"id_usuario", "perfil"},
     )
 
-    # Gera hash somente quando uma nova senha for informada
-    if alteracoes.get("senha"):
-        alteracoes["senha"] = gerar_hash(alteracoes["senha"])
+    if "senha" in alteracoes:
+        if alteracoes["senha"]:
+            alteracoes["senha"] = gerar_hash(alteracoes["senha"])
+        else:
+            alteracoes.pop("senha")
 
     try:
         for campo, valor in alteracoes.items():
@@ -76,8 +76,14 @@ def atualizar_usuario(
 
         return usuario_publico(usuario)
 
-    except (OperationalError, IntegrityError):
+    except IntegrityError as e:
         db.rollback()
+        print("ERRO DE INTEGRIDADE:", repr(e.orig))
+        raise
+
+    except OperationalError as e:
+        db.rollback()
+        print("ERRO OPERACIONAL:", repr(e.orig))
         raise
 
 

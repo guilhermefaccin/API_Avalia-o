@@ -1,0 +1,128 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Painel | Sistema de Empréstimos</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<script src="js/script.js"></script>
+<body>
+
+<div class="app-shell">
+
+    <aside class="sidebar">
+        <a class="brand" href="dashboard.html">
+            <span class="brand-mark small-mark">SE</span>
+            <span>Sistema de<br>Empréstimos</span>
+        </a>
+
+        <nav class="nav">
+            <a class="nav-link active" href="dashboard.html">⌂ <span>Painel</span></a>
+            <a class="nav-link" href="equipamentos.html">▤ <span>Equipamentos</span></a>
+            <a class="nav-link" href="estoque.html">▣ <span>Estoque</span></a>
+            <a class="nav-link" href="emprestimos.html">⇄ <span>Empréstimos</span></a>
+            <a class="nav-link" href="usuarios.html">♙ <span>Usuários</span></a>
+        </nav>
+
+        <a href="index.html" class="button quiet logout">Sair da conta ↗</a>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">VISÃO GERAL</p>
+                <h1>Painel</h1>
+                <p class="muted">Resumo do sistema de empréstimos.</p>
+            </div>
+
+            <div class="user-chip">
+                <span class="avatar">U</span>
+                <span>
+                    <strong>Usuário</strong>
+                    <small>Administrador</small>
+                </span>
+            </div>
+        </header>
+
+        <section>
+            <div class="welcome-card">
+                <div>
+                    <p class="eyebrow">ÁREA DE TRABALHO</p>
+                    <h2>Bem-vindo ao sistema!</h2>
+                    <p>Acompanhe equipamentos e solicitações de empréstimo.</p>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+
+                <article class="stat-card">
+                    <span class="stat-icon">▤</span>
+                    <p>Equipamentos</p>
+                    <strong id="total-equipamentos">—</strong>
+                    <small>Equipamentos cadastrados</small>
+                </article>
+
+                <article class="stat-card">
+                    <span class="stat-icon">▣</span>
+                    <p>Estoque</p>
+                    <strong id="total-estoque">—</strong>
+                    <small>Registros de estoque</small>
+                </article>
+
+                <article class="stat-card">
+                    <span class="stat-icon">⇄</span>
+                    <p>Empréstimos</p>
+                    <strong id="total-emprestimos">—</strong>
+                    <small>Empréstimos registrados</small>
+                </article>
+
+                <article class="stat-card">
+                    <span class="stat-icon">♙</span>
+                    <p>Usuários</p>
+                    <strong id="total-usuarios">—</strong>
+                    <small>Usuários cadastrados</small>
+                </article>
+
+            </div>
+
+            <section class="panel">
+                <h2>Acesso rápido</h2>
+                <p class="muted">Escolha uma área para continuar.</p>
+
+                <div class="quick-grid">
+                    <a class="quick-card" href="equipamentos.html">
+                        <span>▤</span>
+                        <strong>Equipamentos</strong>
+                        <small>Consultar equipamentos</small>
+                    </a>
+
+                    <a class="quick-card" href="estoque.html">
+                        <span>▣</span>
+                        <strong>Estoque</strong>
+                        <small>Consultar quantidades</small>
+                    </a>
+
+                    <a class="quick-card" href="emprestimos.html">
+                        <span>⇄</span>
+                        <strong>Empréstimos</strong>
+                        <small>Consultar empréstimos</small>
+                    </a>
+
+                    <a class="quick-card" href="usuarios.html">
+                        <span>♙</span>
+                        <strong>Usuários</strong>
+                        <small>Consultar usuários</small>
+                    </a>
+                </div>
+            </section>
+
+        </section>
+
+    </main>
+</div>
+
+</body>
+</html>

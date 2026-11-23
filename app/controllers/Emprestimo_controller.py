@@ -41,6 +41,7 @@ def buscar_emprestimo(id_emprestimo: int, db: Session):
     return db.get(Emprestimo, id_emprestimo)
 
 
+
 def atualizar_emprestimo(
     id_emprestimo: int,
     dados: Emprestimo,
@@ -51,20 +52,23 @@ def atualizar_emprestimo(
     if emprestimo is None:
         return None
 
-    # Valida os relacionamentos, se forem alterados
-    if db.get(Usuario, dados.id_usuario) is None:
-        raise ValueError("Usuário não encontrado.")
-
-    if db.get(Equipamento, dados.id_equipamento) is None:
-        raise ValueError("Equipamento não encontrado.")
-
-    if db.get(estoqueequipamentos, dados.id_estoque) is None:
-        raise ValueError("Estoque não encontrado.")
-
     alteracoes = dados.model_dump(
         exclude_unset=True,
         exclude={"id_emprestimo"},
     )
+
+    # Validar os relacionamentos somente quando forem informados.
+    if "id_usuario" in alteracoes:
+        if db.get(Usuario, alteracoes["id_usuario"]) is None:
+            raise ValueError("Usuário não encontrado.")
+
+    if "id_equipamento" in alteracoes:
+        if db.get(Equipamento, alteracoes["id_equipamento"]) is None:
+            raise ValueError("Equipamento não encontrado.")
+
+    if "id_estoque" in alteracoes:
+        if db.get(estoqueequipamentos, alteracoes["id_estoque"]) is None:
+            raise ValueError("Estoque não encontrado.")
 
     try:
         for campo, valor in alteracoes.items():
@@ -78,6 +82,7 @@ def atualizar_emprestimo(
     except (OperationalError, IntegrityError):
         db.rollback()
         raise
+
 
 
 def deletar_emprestimo(id_emprestimo: int, db: Session):

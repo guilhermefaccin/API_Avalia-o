@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sistema de Empréstimos</title>
+  <link rel="stylesheet" href="frontend/css/style.css">
+</head>
+<script src="frontend/js/script.js?v=3" defer></script>
+<body>
+  <main id="login-screen" class="login-layout">
+    <section class="login-intro">
+      <div class="brand-mark">SE</div>
+      <p class="eyebrow">GESTÃO DE EQUIPAMENTOS</p>
+      <h1>Controle simples.<br><span>Empréstimos organizados.</span></h1>
+      <p class="muted">Consulte equipamentos, acompanhe solicitações e gerencie empréstimos em um só lugar.</p>
+    </section>
+    <section class="panel login-panel">
+      <h2>Entrar no sistema</h2>
+      <p class="muted">Use seu e-mail e senha cadastrados.</p>
+      <form id="login-form">
+        <label for="email">E-mail</label>
+        <input id="email" type="email" autocomplete="username" required placeholder="voce@exemplo.com">
+        <label for="senha">Senha</label>
+        <input id="senha" type="password" autocomplete="current-password" required placeholder="Digite sua senha">
+        <p id="login-message" class="message" role="status"></p>
+        <button class="button primary full-width" type="submit">Entrar</button>
+      </form>
+    </section>
+  </main>
+
+  <div id="app-screen" class="app-shell hidden">
+    <aside class="sidebar">
+      <a class="brand" href="#" data-page="dashboard"><span class="brand-mark small-mark">SE</span><span>Sistema de<br>Empréstimos</span></a>
+      <nav class="nav">
+        <button class="nav-link active" data-page="dashboard">⌂ <span>Painel</span></button>
+        <button class="nav-link" data-page="estoque">▤ <span>Equipamentos e estoque</span></button>
+        <button class="nav-link" data-page="emprestimos">⇄ <span>Empréstimos</span></button>
+        <button class="nav-link admin-only hidden" data-page="usuarios">♙ <span>Usuários</span></button>
+      </nav>
+      <button id="logout-button" class="button quiet logout">Sair da conta ↗</button>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div><p class="eyebrow" id="page-eyebrow">VISÃO GERAL</p><h1 id="page-title">Painel</h1><p class="muted" id="page-description">Resumo do sistema.</p></div>
+        <div class="user-chip"><span class="avatar" id="user-avatar">U</span><span><strong id="user-name">Usuário</strong><small id="user-role">Perfil</small></span></div>
+      </header>
+
+      <section id="page-dashboard" class="page">
+        <div class="welcome-card"><div><p class="eyebrow">ÁREA DE TRABALHO</p><h2>Olá, <span id="welcome-name">bem-vindo</span>.</h2><p>Acompanhe equipamentos e solicitações de empréstimo.</p></div><button class="button light" data-page="emprestimos">Ver empréstimos →</button></div>
+        <div class="stats-grid">
+          <article class="stat-card"><span class="stat-icon">▤</span><p>Equipamentos</p><strong id="stat-equipment">—</strong><small>Registros retornados pela API</small></article>
+          <article class="stat-card"><span class="stat-icon">⇄</span><p>Empréstimos</p><strong id="stat-loans">—</strong><small>Registros retornados pela API</small></article>
+          <article class="stat-card"><span class="stat-icon">◷</span><p>Pendentes</p><strong id="stat-pending">—</strong><small>Aguardando análise</small></article>
+        </div>
+        <section class="panel"><h2>Acesso rápido</h2><p class="muted">Escolha uma área para continuar.</p><div class="quick-grid">
+          <button class="quick-card" data-page="estoque"><span>▤</span><strong>Equipamentos e estoque</strong><small>Consultar itens e quantidades</small></button>
+          <button class="quick-card" data-page="emprestimos"><span>⇄</span><strong>Empréstimos</strong><small>Consultar solicitações</small></button>
+          <button class="quick-card admin-only hidden" data-page="usuarios"><span>♙</span><strong>Usuários</strong><small>Consultar usuários cadastrados</small></button>
+        </div></section>
+        <p id="dashboard-message" class="message" role="status"></p>
+      </section>
+
+      <section id="page-estoque" class="page hidden">
+        <section class="panel">
+          <div class="toolbar"><input id="stock-search" type="search" placeholder="Pesquisar equipamento..."><button id="stock-reload" class="button secondary">Atualizar</button></div>
+          <p id="stock-message" class="message" role="status"></p>
+          <div class="table-wrap"><table><thead><tr><th>ID</th><th>Equipamento</th><th>Detalhes</th><th>Quantidade</th><th>Status</th></tr></thead><tbody id="stock-table"><tr><td colspan="5" class="empty-state">Carregando...</td></tr></tbody></table></div>
+        </section>
+      </section>
+
+      <section id="page-emprestimos" class="page hidden">
+        <section class="panel"><div class="toolbar"><div><h2>Registros de empréstimos</h2><p class="muted">Consulte os empréstimos retornados pela API.</p></div><button id="loans-reload" class="button secondary">Atualizar</button></div>
+          <p id="loans-message" class="message" role="status"></p>
+          <div class="table-wrap"><table><thead><tr><th>ID</th><th>Equipamento</th><th>Solicitante</th><th>Data</th><th>Status</th></tr></thead><tbody id="loans-table"><tr><td colspan="5" class="empty-state">Carregando...</td></tr></tbody></table></div>
+          <p class="small muted manager-only hidden">Aprovação/rejeição será conectada após confirmarmos os endpoints correspondentes da API.</p>
+        </section>
+      </section>
+
+      <section id="page-usuarios" class="page hidden">
+        <section class="panel"><div class="toolbar"><input id="users-search" type="search" placeholder="Pesquisar por nome ou e-mail..."><button id="users-reload" class="button secondary">Atualizar</button></div>
+          <p id="users-message" class="message" role="status"></p>
+          <div class="table-wrap"><table><thead><tr><th>ID</th><th>Nome</th><th>E-mail</th><th>Perfil</th><th>Status</th></tr></thead><tbody id="users-table"><tr><td colspan="5" class="empty-state">Carregando...</td></tr></tbody></table></div>
+        </section>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

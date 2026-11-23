@@ -15,6 +15,7 @@ from controllers.Equipamento_controller import (
 equipamento_rauter = APIRouter()
 
 
+
 @equipamento_rauter.post("/equipamentos", status_code=201)
 def cadastrar_equipamento(
     equipamento: Equipamento,
@@ -22,10 +23,13 @@ def cadastrar_equipamento(
 ):
     try:
         return inserir_equipamento(equipamento, db)
+
     except Exception as e:
+        print("ERRO AO CADASTRAR EQUIPAMENTO:", repr(e))
+
         raise HTTPException(
             status_code=500,
-            detail="Erro ao cadastrar equipamento."
+            detail=f"Erro ao cadastrar equipamento: {str(e)}"
         ) from e
 
 

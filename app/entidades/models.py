@@ -4,6 +4,8 @@ from pydantic import EmailStr
 from datetime import date
 from pydantic import BaseModel
 from sqlalchemy import Column, Enum as SAEnum
+from enum import Enum as PyEnum
+from sqlalchemy import Column, Enum as SQLAlchemyEnum
 
 
 class estoqueequipamentos(SQLModel,table=True): 
@@ -15,17 +17,30 @@ class estoqueequipamentos(SQLModel,table=True):
 
 ###################################################################################################
 
-class Status(str,Enum):
-    disponivel= "DISPONIVEL"
-    emprestado= "INDISPONIVEL"
-    manutencao= "MANUTENCAO"
+class Status(str, Enum):
+    disponivel = "DISPONIVEL"
+    emprestado = "INDISPONIVEL"
+    manutencao = "MANUTENCAO"
 
 class EquipamentoBASE(SQLModel):
     id_equipamento : int | None = Field(default=None,primary_key=True) 
     numero_serie : str = Field(min_length=30,max_length=30)
     nome : str = Field(min_length=5,max_length=100)
     descricao : str | None = Field(max_length=300)
-    status_equipamento : Status = Field(default=Status.disponivel)
+    status_equipamento: Status = Field(
+    default=Status.disponivel,
+    sa_column=Column(
+        SQLAlchemyEnum(
+            Status,
+            values_callable=lambda enum_cls: [
+                item.value for item in enum_cls
+            ],
+            name="status_equipamento_enum",
+        ),
+        nullable=False,
+        default=Status.disponivel,
+    ),
+)
 
 class Equipamento(EquipamentoBASE,table=True):
     __tablename__= "equipamento"
@@ -44,7 +59,7 @@ class UsuarioBASE(SQLModel):
     email : EmailStr | None = Field(max_length=80,unique=True)
     senha: str | None = Field(default=None, max_length=255)
     perfil: Usuario_Status | None = Field(
-    default=Usuario_Status.gestor,
+    default=Usuario_Status.administrador,
     sa_column=Column(
         SAEnum(
             Usuario_Status,
@@ -80,8 +95,21 @@ class Emprestimo_status(str,Enum):
 class EmprestimoBASE(SQLModel):
     data_emprestimo : date
     data_devolucao : date
-    status_em : Emprestimo_status = Field(default=Emprestimo_status.aprovado)
     observacao: str = Field(max_length=200)
+    status_em: Emprestimo_status = Field(
+    default=Emprestimo_status.aprovado,
+    sa_column=Column(
+        SQLAlchemyEnum(
+            Emprestimo_status,
+            values_callable=lambda enum_cls: [
+                item.value for item in enum_cls
+            ],
+            name="emprestimo_status",
+        ),
+        nullable=False,
+        default=Emprestimo_status.aprovado,
+    ),
+)
 
 class Emprestimo(EmprestimoBASE, table=True):
     __tablename__="emprestimo"

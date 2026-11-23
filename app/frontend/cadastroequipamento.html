@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sistema de Empréstimos</title>
+  <link rel="stylesheet" href="frontend/css/style.css">
+</head>
+<script src="js/script.js?v=3" defer></script>
+<body>
+    <aside class="sidebar">
+        <a class="brand" href="dashboard.html">
+            <span class="brand-mark small-mark">SE</span>
+            <span>Sistema de<br>Empréstimos</span>
+        </a>
+
+        <nav class="nav">
+            <a class="nav-link" href="dashboard.html">⌂ <span>Painel</span></a>
+            <a class="nav-link active" href="equipamentos.html">▤ <span>Equipamentos</span></a>
+            <a class="nav-link" href="estoque.html">▣ <span>Estoque</span></a>
+            <a class="nav-link" href="emprestimos.html">⇄ <span>Empréstimos</span></a>
+            <a class="nav-link" href="usuarios.html">♙ <span>Usuários</span></a>
+        </nav>
+
+        <a href="index.html" class="button quiet logout">Sair da conta ↗</a>
+    </aside>
+    <main>
+    <h2>Sistema de Cadastro de Equipamento</h2>
+    
+    <h4>Coloque os dados do equipamento</h4>
+
+    <form action="http://127.0.0.1:8000/equipamentos">
+        <label for="">Numero de serie</label><input type="text" id="n_serie">
+        <label for="">Nome</label><input type="text" id="nome">
+        <label for="">Descrição</label><input type="text" id="descricao">
+        <label>Selecione uma opção</label><select id="status">
+            <option value="DISPONIVEL">Disponivel</option>
+            <option value="INDISPONIVEL">Indisponivel</option>
+            <option value="MANUTENCAO">Manutenção</option>
+        </select>
+        <button id="btn_cadastrar">Cadastrar</button>
+    </form>
+    </main>
+
+<script>
+    
+
+    //     const input = document.getElementById("action")
+    //     input.addEventListener("click",(ev)=>{
+    //     const valido = 
+    //     /^[0-9]+$/.test(campos.n_serie.value) &&
+    //     campos.n_serie.velue.length === 30 &&
+    //     compos.nome.value.length <=5 &&
+    //     campos.nome.value.length >=100 &&
+    //     campos.descricao.value.length >=300 &&
+    //     ['DISPONIVEL','INDISPONIVEL','MANUTENCAO'].includes(campos.status.value);
+
+    //     btn_cadastrar.disabled = !valido;
+    // });
+
+    const btn_cadastrar = document.getElementById("btn_cadastrar")
+    btn_cadastrar.addEventListener("click",(ev)=>{
+        ev.preventDefault();
+
+        const campos = {
+            "numero_serie": document.getElementById("n_serie").value,
+            "nome": document.getElementById("nome").value,
+            "descricao": document.getElementById("descricao").value,
+            "status_equipamento": document.getElementById("status").value
+        }
+
+    const body = JSON.stringify(campos)
+    console.log(body)
+    fetch("http://127.0.0.1:8000/equipamentos",{
+    method:'POST',
+    headers:{
+        'Content-Type':'application/json',
+        'Authorization':`Bearer ${localStorage.getItem('token')}`
+    },
+      body:body,
+    }).then((response)=>{
+      if(!response.ok){
+        console.log("response",response)
+        throw new Error(`Erro:${response.statusText}`)
+      }
+    //   window.location.replace("http://127.0.0.1:8000")
+    }).catch((error)=>{
+      console.error(`Erro=>${error}`)
+    })
+  })
+    
+</script>
+</body>
+</html>
