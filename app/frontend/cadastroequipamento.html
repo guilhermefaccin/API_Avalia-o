@@ -4,26 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sistema de Empréstimos</title>
-  <link rel="stylesheet" href="frontend/css/style.css">
 </head>
-<script src="js/script.js?v=3" defer></script>
 <body>
-    <aside class="sidebar">
-        <a class="brand" href="dashboard.html">
-            <span class="brand-mark small-mark">SE</span>
-            <span>Sistema de<br>Empréstimos</span>
-        </a>
-
-        <nav class="nav">
-            <a class="nav-link" href="dashboard.html">⌂ <span>Painel</span></a>
-            <a class="nav-link active" href="equipamentos.html">▤ <span>Equipamentos</span></a>
-            <a class="nav-link" href="estoque.html">▣ <span>Estoque</span></a>
-            <a class="nav-link" href="emprestimos.html">⇄ <span>Empréstimos</span></a>
-            <a class="nav-link" href="usuarios.html">♙ <span>Usuários</span></a>
-        </nav>
-
-        <a href="index.html" class="button quiet logout">Sair da conta ↗</a>
-    </aside>
     <main>
     <h2>Sistema de Cadastro de Equipamento</h2>
     
@@ -83,9 +65,7 @@
         console.log("response",response)
         throw new Error(`Erro:${response.statusText}`)
       }
-    //   window.location.replace("http://127.0.0.1:8000")
-    }).catch((error)=>{
-      console.error(`Erro=>${error}`)
+
     })
   })
     

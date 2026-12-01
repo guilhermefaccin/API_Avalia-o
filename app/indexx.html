@@ -1,0 +1,61 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consulta de Equipamentos</title>
+</head>
+<body>
+
+    <h1>Sistema de Equipamentos</h1>
+
+    <h2>Equipamentos Cadastrados</h2>
+
+    <button id="buscar-equipamentos">Buscar Equipamentos</button>
+
+    <p id="mensagem"></p>
+
+    <table border="1">
+
+        <thead>
+            <tr>
+                <th>
+                    Número de Série<br>
+                    <input type="text" id="filtro-serie" placeholder="Filtrar série">
+                </th>
+
+                <th>
+                    Nome<br>
+                    <input type="text" id="filtro-nome" placeholder="Filtrar nome">
+                </th>
+
+                <th>
+                    Descrição<br>
+                    <input type="text" id="filtro-descricao" placeholder="Filtrar descrição">
+                </th>
+
+                <th>
+                    Status<br>
+                    <select id="filtro-status">
+                        <option value="">Todos</option>
+                        <option value="DISPONIVEL">Disponível</option>
+                        <option value="INDISPONIVEL">Indisponível</option>
+                        <option value="MANUTENCAO">Manutenção</option>
+                    </select>
+                </th>
+            </tr>
+        </thead>
+
+        <tbody id="lista-equipamentos">
+            <tr>
+                <td colspan="4">Clique em buscar equipamentos.</td>
+            </tr>
+        </tbody>
+
+    </table>
+
+    <script src="app.js"></script>
+
+</body>
+</html>
